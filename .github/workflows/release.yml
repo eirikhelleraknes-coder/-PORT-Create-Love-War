@@ -1,0 +1,82 @@
+name: Build & Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional tag to publish under Releases (e.g. v1.3.11-1.21.1). Leave empty to only build.'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Resolve build version
+        id: version
+        run: |
+          if [ -n "${{ inputs.release_tag }}" ]; then
+            TAG="${{ inputs.release_tag }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+          else
+            TAG=""
+          fi
+
+          if [ -n "${TAG}" ]; then
+            MOD_VERSION="${TAG#v}"
+            echo "is_release=true" >> "$GITHUB_OUTPUT"
+            echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+            echo "mod_version=${MOD_VERSION}" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_release=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build Mod JAR
+        run: |
+          chmod +x ./gradlew
+          if [ "${{ steps.version.outputs.is_release }}" = "true" ]; then
+            ./gradlew clean build --no-daemon -Pmod_version="${{ steps.version.outputs.mod_version }}"
+          else
+            ./gradlew clean build --no-daemon
+          fi
+
+      - name: Upload JAR as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: createloveandwar-jar
+          path: |
+            build/libs/createloveandwar-*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-javadoc.jar
+
+      - name: Publish GitHub Release
+        if: steps.version.outputs.is_release == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: "Create: Love & War ${{ steps.version.outputs.mod_version }}"
+          generate_release_notes: true
+          files: |
+            build/libs/createloveandwar-${{ steps.version.outputs.mod_version }}.jar

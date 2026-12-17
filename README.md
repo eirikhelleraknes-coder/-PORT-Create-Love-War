@@ -30,12 +30,15 @@ Maintains **100% world and item save compatibility** (`createloveandwar` namespa
   - Implemented full `AmmoPouchItem` loading/unloading (both hold & right-click auto-fill / sneak-right-click unload in hand, and Vanilla Bundle-style right-clicking in inventory) and wired `GunReload` + HUD reserve counters to draw rounds directly from pouches.
   - Removed duplicate `YELLOW_PLASTIC` creative tab entry, added missing `MAGAZINE_UPGRADE` to the creative tab, restored built-in optional datapacks/resourcepacks (`no_oil`, `simple_brass`, `vender_compat_data`, `vender_compat_art`), and fixed a `NoClassDefFoundError` on Catnip `VecHelper` in `RobotdogEntity`.
 
-## Building from Source
+## Building & Releases
 Requires **JDK 21**:
 ```bash
-./gradlew build
+./gradlew clean build
 ```
-The compiled mod JAR is output to `build/libs/`.
+The compiled mod JAR (`createloveandwar-1.3.11-1.21.1.jar`) is output to `build/libs/`.
+
+### Automated GitHub Releases
+Pushing any `v*` tag (e.g., `v1.3.11-1.21.1`) or running the **Build & Release** workflow in GitHub Actions automatically compiles the JAR with JDK 21 and attaches it to **GitHub Releases**.
 
 ## Credits & Attribution
 - **Original Mod (*Create: Love & War*, 1.20.1):** **PrototypeTheta (Proto)** & **Alcoholism** — licensed under the MIT License ([Modrinth](https://modrinth.com/mod/create-love-and-war)).

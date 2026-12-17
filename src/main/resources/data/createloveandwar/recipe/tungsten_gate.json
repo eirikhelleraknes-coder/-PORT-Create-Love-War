@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "T": {
+      "item": "createloveandwar:tungsten"
+    },
+    "N": {
+      "item": "createloveandwar:tungsten_nugget"
+    }
+  },
+  "pattern": [
+    "NTN",
+    "NTN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createloveandwar:tungsten_gate"
+  },
+  "show_notification": true
+}

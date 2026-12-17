@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "item": "createloveandwar:tungsten"
+    },
+    "N": {
+      "item": "createloveandwar:tungsten_nugget"
+    }
+  },
+  "pattern": [
+    "TNT",
+    "TNT"
+  ],
+  "result": {
+    "count": 3,
+    "id": "createloveandwar:tungsten_fence"
+  },
+  "show_notification": true
+}

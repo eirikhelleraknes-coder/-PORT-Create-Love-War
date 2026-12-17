@@ -1,0 +1,56 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+version = '1.3.11-1.21.1-fixed'
+group = 'net.pttheta.loveandwar'
+
+base {
+    archivesName = 'createloveandwar'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.268'
+
+    mods {
+        createloveandwar {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = 'Create & Ponder & Flywheel'
+        url = 'https://maven.createmod.net'
+    }
+    maven {
+        name = 'ithundxr (Registrate)'
+        url = 'https://maven.ithundxr.dev/snapshots'
+    }
+    maven {
+        name = 'Jared (JEI)'
+        url = 'https://maven.blamejared.com'
+    }
+    mavenCentral()
+}
+
+dependencies {
+    implementation("com.simibubi.create:create-1.21.1:6.0.10-281:slim") {
+        transitive = false
+    }
+    implementation("net.createmod.ponder:ponder-neoforge:1.0.92+mc1.21.1")
+    implementation("dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.7")
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-1.21.1:1.0.7")
+    implementation("com.tterrag.registrate:Registrate:MC1.21-1.3.0+67")
+
+    compileOnly("mezz.jei:jei-1.21.1-neoforge-api:19.21.0.247")
+    runtimeOnly("mezz.jei:jei-1.21.1-neoforge:19.21.0.247")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

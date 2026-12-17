@@ -1,0 +1,21 @@
+# Gradle & Java
+.gradle/
+build/
+out/
+bin/
+*.class
+*.log
+
+# Minecraft / NeoForge dev runs
+run/
+runs/
+logs/
+crash-reports/
+
+# IDEs & OS
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
